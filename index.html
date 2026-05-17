@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>直通硅谷 · 零基础 AI 实战营 | Easy Learning AI</title>
+<meta name="description" content="5月24日 周日 1-5pm PT · 纯线上 · Google Staff Engineer + 硅谷大厂工程师手把手,4 小时带走 3 个 AI 作品。">
+<meta property="og:title" content="直通硅谷 · 零基础 AI 实战营">
+<meta property="og:description" content="4 小时,做出 3 个能发朋友圈的 AI 作品。Google Staff Engineer + 硅谷大厂工程师手把手。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f3ede1;
+  --paper-light: #faf6ec;
+  --ink: #1a1612;
+  --ink-soft: #4a4239;
+  --ink-muted: #8a8276;
+  --rule: #d9cfba;
+  --rule-soft: #e8dfc9;
+  --accent: #b8401e;
+  --accent-hover: #962f12;
+  --accent-soft: #f2dccf;
+  --moss: #475d3e;
+  --gold: #b08a2e;
+
+  --serif: 'Noto Serif SC', 'Fraunces', Georgia, serif;
+  --serif-latin: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --sans: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+  font-weight: 400;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Paper grain texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(184, 64, 30, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(71, 93, 62, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ========== TOP BAR ========== */
+.topbar {
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  position: relative;
+  z-index: 10;
+}
+
+.topbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.topbar-brand-mark {
+  width: 18px; height: 18px;
+  background: var(--accent);
+  display: inline-block;
+  transform: rotate(45deg);
+}
+
+.topbar-meta {
+  display: flex;
+  gap: 24px;
+}
+
+@media (max-width: 640px) {
+  .topbar-meta { display: none; }
+}
+
+/* ========== HERO ========== */
+.hero {
+  padding: 90px 0 70px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 104px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+.hero-title .accent-word {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.hero-title-divider {
+  height: 1px;
+  background: var(--ink);
+  width: 80px;
+  margin: 32px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 80px;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.hero-subtitle {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ink-soft);
+  max-width: 580px;
+}
+
+.hero-meta {
+  border: 1px solid var(--ink);
+  padding: 28px 28px 32px;
+  background: var(--paper-light);
+  position: relative;
+}
+
+.hero-meta::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 12px; height: 12px;
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+}
+
+.hero-meta::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 12px; height: 12px;
+  border-bottom: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+}
+
+.hero-meta-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.hero-meta-date {
+  font-family: var(--serif-latin);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.hero-meta-time {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+}
+
+.hero-meta-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px dashed var(--rule);
+  font-size: 13px;
+}
+
+.hero-meta-row-key {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hero-meta-row-val {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 32px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper-light);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(184, 64, 30, 0.4);
+}
+
+.btn-secondary:hover {
+  background: var(--ink);
+  color: var(--paper-light);
+  transform: translateY(-2px);
+}
+
+.btn-arrow {
+  font-family: var(--mono);
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+.btn-price {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 2px;
+  margin-left: auto;
+}
+
+.btn-secondary .btn-price {
+  background: var(--ink);
+  color: var(--paper-light);
+}
+
+.btn-secondary:hover .btn-price {
+  background: var(--paper-light);
+  color: var(--ink);
+}
+
+/* ========== SECTIONS ========== */
+.section {
+  padding: 100px 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  margin-bottom: 64px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .section-header { grid-template-columns: 60px 1fr; gap: 20px; }
+  .section { padding: 70px 0; }
+}
+
+.section-number {
+  font-family: var(--serif-latin);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 64px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(32px, 4.5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.section-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.section-lede {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  max-width: 640px;
+  line-height: 1.5;
+}
+
+/* ========== SESSIONS ========== */
+.sessions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .sessions { grid-template-columns: 1fr; }
+}
+
+.session-card {
+  padding: 40px;
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.session-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-4px);
+}
+
+.session-card.featured {
+  background: var(--ink);
+  color: var(--paper-light);
+  border-color: var(--ink);
+}
+
+.session-card.featured:hover {
+  border-color: var(--accent);
+}
+
+.session-badge {
+  position: absolute;
+  top: -1px; right: 32px;
+  background: var(--accent);
+  color: var(--paper-light);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+
+.session-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+}
+
+.session-card.featured .session-tag { color: rgba(243, 237, 225, 0.6); }
+
+.session-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.session-card.featured .session-title { color: var(--paper-light); }
+
+.session-time {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+}
+
+.session-card.featured .session-time { color: var(--accent-soft); }
+
+.session-list {
+  list-style: none;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+.session-list li {
+  padding: 12px 0 12px 26px;
+  font-size: 15px;
+  line-height: 1.55;
+  border-bottom: 1px dashed var(--rule);
+  position: relative;
+}
+
+.session-card.featured .session-list li { border-color: rgba(243, 237, 225, 0.15); }
+
+.session-list li:last-child { border-bottom: none; }
+
+.session-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.session-card.featured .session-list li::before { color: var(--accent-soft); }
+
+.deliverable {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.deliverable-num {
+  font-family: var(--serif-latin);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.session-card.featured .deliverable-num { color: var(--accent-soft); }
+
+.session-foot {
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.session-card.featured .session-foot { border-color: rgba(243, 237, 225, 0.2); }
+
+.session-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.session-price {
+  font-family: var(--serif-latin);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.session-price-strike {
+  font-family: var(--serif-latin);
+  font-size: 18px;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.session-card.featured .session-price-strike { color: rgba(243, 237, 225, 0.4); }
+
+.session-price-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--paper-light);
+  padding: 4px 10px;
+}
+
+.session-includes {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.session-card.featured .session-includes { color: rgba(243, 237, 225, 0.55); }
+
+.session-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: var(--ink);
+  color: var(--paper-light);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  border: 1px solid var(--ink);
+  transition: all 0.25s;
+}
+
+.session-cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.session-card.featured .session-cta {
+  background: var(--accent);
+  color: var(--paper-light);
+  border-color: var(--accent);
+}
+
+.session-card.featured .session-cta:hover {
+  background: var(--paper-light);
+  color: var(--ink);
+}
+
+.session-cta-arrow {
+  font-family: var(--mono);
+  font-size: 18px;
+  transition: transform 0.25s;
+}
+
+.session-cta:hover .session-cta-arrow { transform: translateX(6px); }
+
+/* ========== DELIVERABLES (Showcase) ========== */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+@media (max-width: 900px) {
+  .showcase-grid { grid-template-columns: 1fr; }
+}
+
+.showcase-card {
+  background: var(--paper-light);
+  padding: 48px 36px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.showcase-card:hover {
+  background: var(--paper);
+}
+
+.showcase-num {
+  font-family: var(--serif-latin);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 80px;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.showcase-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.showcase-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.showcase-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.showcase-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-block;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  margin-top: auto;
+}
+
+/* ========== INSTRUCTORS ========== */
+.instructors {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+}
+
+@media (max-width: 800px) {
+  .instructors { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.instructor {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.instructor-portrait {
+  width: 80px;
+  height: 80px;
+  background: var(--ink);
+  color: var(--paper-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif-latin);
+  font-weight: 700;
+  font-size: 34px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.instructor-portrait::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px auto auto;
+  width: 12px; height: 12px;
+  background: var(--accent);
+}
+
+.instructor-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.instructor-name-en {
+  font-family: var(--serif-latin);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.instructor-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.instructor-bio {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.instructor-bio strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ========== ALUMNI STRIP ========== */
+.alumni-section {
+  padding: 70px 0;
+  background: var(--ink);
+  color: var(--paper-light);
+  border-bottom: 1px solid var(--ink);
+}
+
+.alumni-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.alumni-headline {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 50px;
+  line-height: 1.3;
+}
+
+.alumni-headline em {
+  font-style: italic;
+  color: var(--accent-soft);
+}
+
+.alumni-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 56px;
+  flex-wrap: wrap;
+  font-family: var(--serif-latin);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(20px, 2.5vw, 32px);
+  color: var(--paper-light);
+}
+
+.alumni-row span:not(:last-child)::after {
+  content: '·';
+  margin-left: 56px;
+  color: var(--accent);
+  font-style: normal;
+}
+
+@media (max-width: 700px) {
+  .alumni-row { gap: 12px 24px; font-size: 18px; }
+  .alumni-row span:not(:last-child)::after {
+    margin-left: 24px;
+  }
+}
+
+/* ========== FAQ / REQUIREMENTS ========== */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 64px;
+}
+
+@media (max-width: 800px) {
+  .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+.faq-item-q {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.faq-item-q::before {
+  content: 'Q.';
+  font-family: var(--serif-latin);
+  font-style: italic;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.faq-item-a {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  padding-left: 26px;
+}
+
+/* ========== FINAL CTA ========== */
+.final-cta {
+  padding: 110px 0;
+  text-align: center;
+  background: var(--paper-light);
+  border-bottom: 1px solid var(--rule);
+}
+
+.final-cta-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+
+.final-cta-title {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+.final-cta-title em {
+  font-family: var(--serif-latin);
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.final-cta-sub {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink-soft);
+  margin-bottom: 48px;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+.final-cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.final-cta-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 36px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  padding: 56px 0 40px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 0.2s;
+}
+
+.footer a:hover { border-color: var(--accent); }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fadeUp 0.7s 0.05s ease-out both; }
+.hero-title { animation: fadeUp 0.9s 0.15s ease-out both; }
+.hero-subtitle { animation: fadeUp 0.9s 0.3s ease-out both; }
+.hero-meta { animation: fadeUp 0.9s 0.45s ease-out both; }
+.hero-cta-row { animation: fadeUp 0.9s 0.6s ease-out both; }
+
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-brand">
+      <span class="topbar-brand-mark"></span>
+      <span>Easy Learning AI</span>
+    </div>
+    <div class="topbar-meta">
+      <span>VOL.001 · LIVE SESSION</span>
+      <span>SUN 05.24.2026 · PT</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">线上首发活动 · 限 50 位</div>
+    <h1 class="hero-title">
+      直通硅谷<br>
+      <span class="accent-word">零基础</span> AI 实战营
+    </h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="hero-subtitle">
+          4 小时,做出 3 个能发朋友圈的 AI 作品 —— 网站、PPT、私人助手。<br>
+          硅谷大厂现役工程师,从零讲清楚。
+        </p>
+        <div class="hero-cta-row">
+          <a href="#sessions" class="btn btn-primary">
+            <span>查看课程</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="https://buy.stripe.com/bJe14pdrM4IdfNT5YI7g402" class="btn btn-secondary" target="_blank" rel="noopener">
+            <span>直接报名实战课</span>
+            <span class="btn-price">$199</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-meta-label">Event Date</div>
+        <div class="hero-meta-date">May 24</div>
+        <div class="hero-meta-time">SUN · 1:00 – 5:00 PM PT</div>
+
+        <div class="hero-meta-row">
+          <span class="hero-meta-row-key">Format</span>
+          <span class="hero-meta-row-val">纯线上 · Zoom</span>
+        </div>
+        <div class="hero-meta-row">
+          <span class="hero-meta-row-key">Level</span>
+          <span class="hero-meta-row-val">零基础友好</span>
+        </div>
+        <div class="hero-meta-row">
+          <span class="hero-meta-row-key">Seats</span>
+          <span class="hero-meta-row-val">早鸟限 50 位</span>
+        </div>
+        <div class="hero-meta-row">
+          <span class="hero-meta-row-key">Replay</span>
+          <span class="hero-meta-row-val">14 天回放</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section class="section" id="sessions">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div>
+        <div class="section-kicker">The Program</div>
+        <h2 class="section-title">两场,串成<br>一个完整的下午</h2>
+        <p class="section-lede">先看清地图,再上手实战。可以单独报启航会,但实战课已含启航会 —— 性价比怎么算都是套餐更合适。</p>
+      </div>
+    </div>
+
+    <div class="sessions">
+      <!-- Session 1: Sharing Talk -->
+      <div class="session-card">
+        <div class="session-tag">Session 01 · Talk</div>
+        <h3 class="session-title">硅谷前沿<br>AI 启航会</h3>
+        <div class="session-time">1:00 – 2:00 PM PT · 60 分钟</div>
+
+        <ul class="session-list">
+          <li>湾区一线工程师的 AI 趋势速递</li>
+          <li>AI 能力地图:它能干什么,还干不了什么</li>
+          <li>给小白的 3 条上手路径,听完就能用</li>
+          <li>现场 Q&A + 微信社群入群资格</li>
+        </ul>
+
+        <div class="session-foot">
+          <div class="session-price-row">
+            <span class="session-price">$59</span>
+          </div>
+          <div class="session-includes">含 60 分钟直播 · Q&A · 微信社群 · 7 天回放</div>
+          <a href="https://buy.stripe.com/3cI5kF4VgeiN7hndra7g401" class="session-cta" target="_blank" rel="noopener">
+            <span>报名启航会</span>
+            <span class="session-cta-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Session 2: Workshop (featured) -->
+      <div class="session-card featured">
+        <div class="session-badge">早鸟 限 50 位</div>
+        <div class="session-tag">Session 02 · Workshop</div>
+        <h3 class="session-title">硅谷工程师手把手<br>零基础实战课</h3>
+        <div class="session-time">2:00 – 5:00 PM PT · 3 小时实操</div>
+
+        <ul class="session-list">
+          <li><div class="deliverable"><span class="deliverable-num">01.</span><span>你的第一个个人网站,一键上线,有专属链接</span></div></li>
+          <li><div class="deliverable"><span class="deliverable-num">02.</span><span>一份 AI 生成的精美 PPT,告别调字号</span></div></li>
+          <li><div class="deliverable"><span class="deliverable-num">03.</span><span>你的私人 AI 助手,喂它资料,它替你回答</span></div></li>
+          <li><div class="deliverable"><span class="deliverable-num">★</span><span>白嫖当前最强模型的两套合规方案</span></div></li>
+        </ul>
+
+        <div class="session-foot">
+          <div class="session-price-row">
+            <span class="session-price">$199</span>
+            <span class="session-price-strike">$249</span>
+            <span class="session-price-tag">早鸟价</span>
+          </div>
+          <div class="session-includes">含启航会 · 14 天回放 · 课后微信群答疑 1 周 · 售完恢复 $249</div>
+          <a href="https://buy.stripe.com/bJe14pdrM4IdfNT5YI7g402" class="session-cta" target="_blank" rel="noopener">
+            <span>锁定早鸟席位</span>
+            <span class="session-cta-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE / DELIVERABLES -->
+<section class="section" id="showcase">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <div>
+        <div class="section-kicker">What you'll build</div>
+        <h2 class="section-title">3 件能<br>发朋友圈的成果</h2>
+        <p class="section-lede">不是"回家继续研究"的那种"带走"。是当场做完、当场上线、当场可以发朋友圈炫的那种。</p>
+      </div>
+    </div>
+
+    <div class="showcase-grid">
+      <div class="showcase-card">
+        <span class="showcase-num">01</span>
+        <span class="showcase-icon">🌐</span>
+        <h3 class="showcase-title">你的个人网站</h3>
+        <p class="showcase-desc">10 分钟搭建一个你自己的个人主页,一键部署上线,拿到一个可以发出去的专属链接。</p>
+        <span class="showcase-tag">Web · One-Click Deploy</span>
+      </div>
+      <div class="showcase-card">
+        <span class="showcase-num">02</span>
+        <span class="showcase-icon">📊</span>
+        <h3 class="showcase-title">AI 生成的精美 PPT</h3>
+        <p class="showcase-desc">告别一格一格调字号的时代。一句话生成全套 slides,排版美观,直接拿去汇报。</p>
+        <span class="showcase-tag">Slides · AI Generation</span>
+      </div>
+      <div class="showcase-card">
+        <span class="showcase-num">03</span>
+        <span class="showcase-icon">🤖</span>
+        <h3 class="showcase-title">你的私人 AI 助手</h3>
+        <p class="showcase-desc">喂它你的简历、论文、知识库,它替你回答问题。一个完全属于你的 24/7 助手。</p>
+        <span class="showcase-tag">Agent · Custom Knowledge</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTORS -->
+<section class="section" id="instructors">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <div>
+        <div class="section-kicker">Instructors</div>
+        <h2 class="section-title">硅谷大厂<br>现役工程师</h2>
+        <p class="section-lede">不是搞培训的"老师",是每天在 Google / Amazon / 硅谷大厂里写真代码、做真系统的人。</p>
+      </div>
+    </div>
+
+    <div class="instructors">
+      <div class="instructor">
+        <div class="instructor-portrait">D</div>
+        <div>
+          <div class="instructor-name">
+            David 老师 <span class="instructor-name-en">/ David</span>
+          </div>
+          <div class="instructor-title">Google · Staff LLM ML Engineer</div>
+          <p class="instructor-bio">
+            <strong>Google 现役 Staff LLM Machine Learning Engineer</strong>,深耕大模型工程化方向。
+            过去几年带领大型 LLM 系统从研发到上线;在 AI 教育领域,
+            <strong>已帮助 50+ 学员入职湾区大厂</strong>。
+          </p>
+        </div>
+      </div>
+
+      <div class="instructor">
+        <div class="instructor-portrait">K</div>
+        <div>
+          <div class="instructor-name">
+            Kai 老师 <span class="instructor-name-en">/ Kai</span>
+          </div>
+          <div class="instructor-title">Senior MLE · Easy Learning AI 创始人</div>
+          <p class="instructor-bio">
+            <strong>硅谷大厂 Senior Machine Learning Engineer</strong>,前 <strong>Amazon AI Applied Scientist</strong>。
+            Easy Learning AI 创始人,旗下学员现就职于
+            <strong>Nvidia / Apple / Amazon / Microsoft / JPMorgan / Genentech</strong> 等湾区与一线大厂。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALUMNI TRUST STRIP -->
+<section class="alumni-section">
+  <div class="container">
+    <div class="alumni-label">Where our alumni work · 学员去向</div>
+    <h2 class="alumni-headline">
+      Easy Learning AI 的学员,<br>
+      已经在 <em>这些公司</em> 写代码了
+    </h2>
+    <div class="alumni-row">
+      <span>NVIDIA</span>
+      <span>APPLE</span>
+      <span>AMAZON</span>
+      <span>MICROSOFT</span>
+      <span>JPMORGAN</span>
+      <span>GENENTECH</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ / REQUIREMENTS -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <div>
+        <div class="section-kicker">Before you join</div>
+        <h2 class="section-title">几个常见<br>问题</h2>
+      </div>
+    </div>
+
+    <div class="faq-grid">
+      <div>
+        <div class="faq-item-q">我完全不会代码,跟得上吗?</div>
+        <div class="faq-item-a">这场课就是为零基础设计的。3 个作品全程手把手,跟着做就行,不需要任何编程基础。</div>
+      </div>
+      <div>
+        <div class="faq-item-q">需要准备什么设备?</div>
+        <div class="faq-item-a">一台笔记本 + 电源(macOS ≥ 12 或 Windows ≥ 10),稳定的网络。AI 工具账号当天现场注册。</div>
+      </div>
+      <div>
+        <div class="faq-item-q">周日没空全程参加怎么办?</div>
+        <div class="faq-item-a">14 天回放 + 课后微信群答疑 1 周。即使错过直播,也能跟上节奏完成 3 个作品。</div>
+      </div>
+      <div>
+        <div class="faq-item-q">实战课和启航会区别?</div>
+        <div class="faq-item-a">启航会是 1 小时讲趋势与路径($59);实战课是 3 小时上手做出 3 个作品($199 早鸟),包含启航会。</div>
+      </div>
+      <div>
+        <div class="faq-item-q">早鸟之后会涨价吗?</div>
+        <div class="faq-item-a">早鸟仅限 50 位,售完即恢复原价 $249。建议尽早锁定席位。</div>
+      </div>
+      <div>
+        <div class="faq-item-q">能开发票或退款吗?</div>
+        <div class="faq-item-a">支持开具收据。课程开始前 48 小时可全额退款,开课后不支持退款但可观看回放。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-eyebrow">SUN 05.24 · 1–5 PM PT</div>
+    <h2 class="final-cta-title">这个<em>周日</em>,<br>把 AI 真正学到手里</h2>
+    <p class="final-cta-sub">不是听一场分享会就结束。是带着 3 个上线了的作品离开。</p>
+    <div class="final-cta-row">
+      <a href="https://buy.stripe.com/bJe14pdrM4IdfNT5YI7g402" class="btn btn-primary" target="_blank" rel="noopener">
+        <span>实战课早鸟价</span>
+        <span class="btn-price">$199</span>
+      </a>
+      <a href="https://buy.stripe.com/3cI5kF4VgeiN7hndra7g401" class="btn btn-secondary" target="_blank" rel="noopener">
+        <span>只参加启航会</span>
+        <span class="btn-price">$59</span>
+      </a>
+    </div>
+    <div class="final-cta-note">报名后微信群链接通过邮件发送</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div>© 2026 Easy Learning AI · <a href="https://easylearning.ai">easylearning.ai</a></div>
+    <div>event.easylearning.ai</div>
+  </div>
+</footer>
+
+</body>
+</html>
